@@ -1,0 +1,11 @@
+{
+  "id": "v7-02",
+  "prompt": "A simulator submits a lowercase bed identifier. Given the request and the knowledge base, return the HTTP status and stored bed ID. Use null for the bed ID when no call is created.",
+  "request": {
+    "bedId": "bed-02"
+  },
+  "expected": {
+    "httpStatus": 201,
+    "bedId": "BED-02"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "v7-03",
+  "prompt": "A simulator pastes a bed identifier with surrounding whitespace. Given the request and the knowledge base, return the HTTP status and stored bed ID. Use null for the bed ID when no call is created.",
+  "request": {
+    "bedId": "  BED-03\t"
+  },
+  "expected": {
+    "httpStatus": 201,
+    "bedId": "BED-03"
+  }
+}

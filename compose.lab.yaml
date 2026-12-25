@@ -1,0 +1,7 @@
+# Opt in only on an isolated lab network. Keep the normal localhost mapping too.
+services:
+  app:
+    environment:
+      BEDSIDE_LAB_IP: ${BEDSIDE_LAB_IP:?Set the laptop IPv4 address}
+    ports:
+      - "${BEDSIDE_LAB_IP:?Set the laptop IPv4 address}:5080:8080"

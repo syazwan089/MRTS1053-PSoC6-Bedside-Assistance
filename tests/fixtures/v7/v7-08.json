@@ -1,0 +1,11 @@
+{
+  "id": "v7-08",
+  "prompt": "The submitted bedId field is null. Given the request and the knowledge base, return the HTTP status and stored bed ID. Use null for the bed ID when no call is created.",
+  "request": {
+    "bedId": null
+  },
+  "expected": {
+    "httpStatus": 400,
+    "bedId": null
+  }
+}

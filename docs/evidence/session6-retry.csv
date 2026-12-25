@@ -1,0 +1,3 @@
+eventId,attempt,eventUptimeMs,sendAttemptUptimeMs,firstServerReceiptAt,response
+P6-01/a227a5938bf9e504/2/created,1,247149,247149,2026-12-22T06:34:01.803158+00:00,dropped
+P6-01/a227a5938bf9e504/2/created,2,247149,248269,2026-12-22T06:34:01.803158+00:00,forwarded

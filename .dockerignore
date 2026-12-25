@@ -1,0 +1,10 @@
+.git
+.env
+**/.env
+**/*.env
+**/appsettings.Development.json
+**/bin
+**/obj
+**/*.db*
+docs
+firmware

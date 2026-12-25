@@ -1,0 +1,63 @@
+name: mrts1053-bedside
+
+x-bedside-connection: &bedside-connection
+  ConnectionStrings__Bedside: Host=db;Database=bedside;Username=bedside
+  PGPASSWORD: ${POSTGRES_PASSWORD:?Generate POSTGRES_PASSWORD in the local .env file}
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: bedside
+      POSTGRES_USER: bedside
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Generate POSTGRES_PASSWORD in the local .env file}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-d", "bedside", "-U", "bedside"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  transcription:
+    build: ./transcription
+    networks: [speech]
+    restart: unless-stopped
+
+  app:
+    networks: [default, speech]
+    build: .
+    volumes:
+      - ./.env:/run/bedside.env:ro
+    environment:
+      <<: *bedside-connection
+      SPEECH_URL: http://transcription:8090/transcribe
+      OPENAI_ENV_FILE: /run/bedside.env
+      AI_ENDPOINT: ${AI_ENDPOINT:-https://api.openai.com/v1/chat/completions}
+      AI_MODEL: ${AI_MODEL:-gpt-6-luna}
+      AI_KEY: ${AI_KEY:-}
+      ASPNETCORE_URLS: http://+:8080
+    depends_on:
+      db:
+        condition: service_healthy
+      transcription:
+        condition: service_started
+    ports:
+      - "${BEDSIDE_BIND_ADDRESS:-127.0.0.1}:${BEDSIDE_PORT:-5080}:8080"
+
+  tests:
+    profiles: [test]
+    build:
+      context: .
+      target: test-runner
+    environment: *bedside-connection
+    depends_on:
+      db:
+        condition: service_healthy
+
+networks:
+  speech:
+    internal: true
+
+volumes:
+  postgres_data:

@@ -1,0 +1,11 @@
+{
+  "id": "v7-09",
+  "prompt": "The bed identifier is blank after trimming. Given the request and the knowledge base, return the HTTP status and stored bed ID. Use null for the bed ID when no call is created.",
+  "request": {
+    "bedId": " \t "
+  },
+  "expected": {
+    "httpStatus": 400,
+    "bedId": null
+  }
+}

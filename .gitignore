@@ -1,0 +1,22 @@
+# Local environment & secrets
+.env
+*.env
+appsettings.Development.json
+
+# Build & test outputs
+bin/
+obj/
+firmware/build/
+__pycache__/
+*.pyc
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+
+# Local video-production working files
+docs/demo/
+
+# OS metadata
+.DS_Store

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<symbol id="heart" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 21.5C10 20 1 14 1 7.9 1 2 8 .1 12 5.4 16 .1 23 2 23 7.9c0 6.1-9 12.1-11 13.6Z"/><path d="M2 11h5l2-4 3.1 8 2.1-6 1.5 2H22" stroke="var(--pulse,#167bff)" stroke-width="1.65"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><rect x="2" y="2" width="8.7" height="8.7" rx="2.2"/><rect x="13.3" y="2" width="8.7" height="8.7" rx="2.2"/><rect x="2" y="13.3" width="8.7" height="8.7" rx="2.2"/><rect x="13.3" y="13.3" width="8.7" height="8.7" rx="2.2"/></g></symbol>
+<symbol id="side" viewBox="0 0 24 24"><rect x="1.8" y="3.8" width="20.4" height="16.4" rx="3.3"/><path d="M9 4v16M5 8h.9M5 11h.9M5 14h.9"/></symbol>
+<symbol id="call" viewBox="0 0 24 24"><path d="M3.4 17.5c-2 0-1.6-1.6-.4-2.9 1.4-1.4 1.8-2.4 1.8-5a7.2 7.2 0 1 1 14.4 0c0 2.6.4 3.6 1.8 5 1.2 1.3 1.6 2.9-.4 2.9Z"/><path d="M9 20a3.4 3.4 0 0 0 6 0"/></symbol>
+<symbol id="silence" viewBox="0 0 24 24"><path d="M3 2l18 20M5 7c-1 4 .3 5-2.4 8-1 1.3-.7 2.5 1 2.5H15M8 3.5c5-3.5 11 0 11 6 0 2.5.4 3.7 2 5.5M9 20a3.4 3.4 0 0 0 6 0"/></symbol>
+<symbol id="ledger" viewBox="0 0 24 24"><rect x="3" y="2.2" width="18" height="19.6" rx="3.5"/><path d="M7 7h.1M10.5 7H17M7 12h.1M10.5 12H17M7 17h.1M10.5 17H17"/></symbol>
+<symbol id="stars" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14 3.5C15.7 11 16 11.4 22.8 13q1.7.5 0 1C16 15.4 15.7 16 14 23q-.5 1.6-1 0C11.5 16 11 15.4 4.5 14q-1.7-.5 0-1C11 11.4 11.6 11 13 3.5q.5-1.5 1 0ZM5.5.4C6.2 4 6.5 4.3 10 5q.8.3 0 .6c-3.5.7-3.8 1-4.5 4.6q-.3.8-.6 0C4.2 6.6 3.9 6.3.4 5.6q-.8-.3 0-.6C4 4.3 4.2 4 4.9.4q.3-.8.6 0ZM20 .6q.6 2.9 3.4 3.4-2.8.6-3.4 3.4Q19.4 4.6 16.6 4 19.4 3.5 20 .6Z"/></symbol>
+<symbol id="chip" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="2.5"/><path d="M8 2v2m4-2v2m4-2v2M8 20v2m4-2v2m4-2v2M2 8h2m-2 4h2m-2 4h2m16-8h2m-2 4h2m-2 4h2"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol>
+<symbol id="bed" viewBox="0 0 24 24"><path d="M2 19v-6q0-2 2-2h16q2 0 2 2v6M4 11V7q0-2 2-2h12q2 0 2 2v4M2 16h20M7 9h2m6 0h2"/></symbol>
+<symbol id="settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.35"/><path d="m9.9 2-.7 2.5-2.1.9L5 4.2 2.4 7 3.6 9l-.9 2-1.5.5v2.6l2 .7 1 2.2-.8 1.7L6 21l2.2-1.3 1.8.7.6 2h3.1l.7-2.3 2.1-.8 2 1.1 2.4-2.6-1.1-2.1.7-1.8 2.3-.8V10l-2.5-.6-.7-2 1-2.1L18 3.1l-2 1.2-2-.6-.7-1.7Z"/></symbol>
+<symbol id="temp" viewBox="0 0 24 24"><path d="M9 12.5v-8a3 3 0 0 1 6 0v8a5.5 5.5 0 1 1-6 0ZM12 8v9" stroke-width="2.2"/><circle cx="12" cy="17" r="1.6" fill="currentColor"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12M10 2v20m4-15v10m4-13v16m4-11v6" stroke-width="2.5"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" stroke-width="2.6"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" stroke-width="2.5"/></symbol>
+<symbol id="attend" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7" stroke-width="2"/><path d="m7.5 12.2 3 3L17 8.7" stroke-width="2.4"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 9.4Q1 8 2.5 8h3L11 3.5Q12.8 2 13 4.1v15.8q-.2 2.1-2 .6L5.5 16h-3Q1 16 1 14.6Z"/><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="slider" viewBox="0 0 24 24"><path d="M2 6h4m4 0h12M2 12h12m4 0h4M2 18h6m4 0h10"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4.3 10a8.4 8.4 0 1 1 .2 5"/></symbol>
+<symbol id="wifi" viewBox="0 0 24 24"><path d="M2 8a15.4 15.4 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0" stroke-width="2.6"/><circle cx="12" cy="19" r=".8" fill="currentColor"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="escalate" viewBox="0 0 24 24"><path d="M12 3 22 21H2ZM12 10v4m0 3v.1"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+</svg>

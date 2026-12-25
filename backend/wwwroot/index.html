@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'self' http://127.0.0.1:5082 http://192.168.4.1/join">
+  <title>Bedside · Overview</title>
+  <link rel="icon" href="/stars.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dashboard.css?ward=27">
+  <link rel="stylesheet" href="/inspector.css">
+  <link rel="stylesheet" href="/workspace.css">
+  <script type="module" src="/dashboard.js?ward=27"></script>
+</head>
+<body>
+  <div class="wallpaper"></div>
+  <button id="shade" aria-label="Close sidebar"></button>
+  <aside id="sidebar" aria-label="Sidebar">
+    <div class="tools">
+      <button class="icon" data-side aria-label="Collapse sidebar"><svg><use href="/icons.svg#side"/></svg></button>
+    </div>
+    <a class="brand" href="#ward"><span><svg><use href="/icons.svg#heart"/></svg></span>Bedside</a>
+    <nav>
+      <small>Workspace</small>
+      <a href="#ward"><svg><use href="/icons.svg#grid"/></svg>Ward Overview</a>
+      <a href="#overview"><svg><use href="/icons.svg#bed"/></svg>Bed Details</a>
+      <a href="#calls"><svg><use href="/icons.svg#call"/></svg>Calls<span id="badge" hidden></span></a>
+      <a href="#care"><svg><use href="/icons.svg#clock"/></svg>Reminders &amp; Notes<span id="care-count" hidden></span></a>
+      <a href="#ledger"><svg><use href="/icons.svg#ledger"/></svg>Event Ledger</a>
+      <a href="#intelligence"><span class="stars"></span>Intelligence</a>
+      <small>Devices</small>
+      <a href="#health"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>System Health</a>
+    </nav>
+    <footer>
+      <button id="add-board"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Set up device</button>
+      <button id="settings"><svg><use href="/icons.svg#settings"/></svg>Settings</button>
+      <div class="database"><span class="dot"></span><span id="database">Connecting…</span></div>
+    </footer>
+  </aside>
+
+  <main>
+    <div class="toolbar">
+      <button class="icon" id="open-side" data-side aria-label="Open sidebar"><svg><use href="/icons.svg#side"/></svg></button>
+      <div class="island" id="island" data-state="waiting">
+        <button id="status" aria-expanded="false" aria-controls="activity">
+          <span class="dot"></span><span id="state" role="status">Connecting</span>
+          <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+        <div id="activity" inert><div>
+          <div id="status-detail"></div>
+          <button id="status-action" class="pill">View details</button>
+        </div></div>
+      </div>
+      <button id="alert-sound" class="icon" aria-pressed="false" aria-label="Enable call sounds"><svg><use href="/icons.svg#speaker"/></svg></button>
+      <a class="icon" href="#calls" aria-label="Call notifications"><svg><use href="/icons.svg#call"/></svg></a>
+      <button id="profile" aria-label="Caregiver settings">NS</button>
+    </div>
+    <div class="content">
+      <header>
+        <div><h1 tabindex="-1">Overview</h1><p id="date"></p></div>
+        <div id="picker"><a href="#ward">All beds</a><select id="bed-select" aria-label="Select bed"></select></div>
+        <div class="segmented" id="filters" role="group" aria-label="Ward filter">
+          <button aria-pressed="true">All</button><button aria-pressed="false">Live</button><button aria-pressed="false">Simulated</button>
+        </div>
+      </header>
+      <a id="overdue" href="#ward" hidden aria-live="polite"></a>
+      <a id="other-calls" href="#ward" hidden></a>
+      <a id="care-banner" hidden role="status" href="#care"></a>
+      <p id="care-error" class="sub" hidden>Reminders unavailable. Reconnecting…</p>
+      <section id="health" hidden>
+        <div class="card health-head">
+          <div><h2 role="status">Checking local services…</h2><p class="sub"></p></div>
+          <button class="pill"><svg><use href="/icons.svg#reset"/></svg>Refresh</button>
+        </div>
+        <div class="health-grid"></div>
+        <p class="sub">Checks run every 30 seconds while this view is open. Internet access is checked through www.gstatic.com. No call data is sent.</p>
+      </section>
+      <section id="care" hidden>
+        <form class="card" id="care-form">
+          <h2>New entry</h2>
+          <textarea name="body" required maxlength="500" rows="2" aria-label="Note or reminder" placeholder="What needs a follow-up?"></textarea>
+          <div class="care-tools">
+            <select id="care-device" aria-label="Bed" required></select>
+            <select id="care-time" aria-label="Reminder time">
+              <option value="">Note only</option><option value="0">Remind now</option>
+              <option value="5">In 5 minutes</option><option value="15">In 15 minutes</option>
+              <option value="30">In 30 minutes</option><option value="60">In 1 hour</option>
+            </select>
+            <button class="pill">Add</button>
+          </div>
+          <p class="sub">Lab notes only. Keep the dashboard open for alerts. Voice reminders expire with the recording.</p>
+        </form>
+        <div class="care-columns">
+          <section class="card"><h2>Reminders</h2><div id="todo"></div></section>
+          <section class="card"><h2>Notes</h2><div id="memos"></div></section>
+        </div>
+        <details class="card"><summary>Completed reminders</summary><div id="completed"></div></details>
+      </section>
+      <div id="alerts" role="status"></div>
+      <section id="ward" hidden>
+        <div id="ward-summary"></div>
+        <div id="physical"></div>
+        <div id="demo-title"><h2>Simulated beds</h2><span>Demo only</span></div>
+        <div id="demos"></div>
+      </section>
+      <div id="overview" class="grid">
+        <section class="card sensor temperature">
+          <button class="heading" data-chart="temperature"><svg><use href="/icons.svg#temp"/></svg>Temperature<svg class="chev"><use href="/icons.svg#right"/></svg></button>
+          <div class="value"><strong id="temperature-value">—</strong> °C</div>
+          <div class="plot" id="temperature-chart"></div>
+        </section>
+        <section class="card sensor sound">
+          <button class="heading" data-chart="sound"><svg><use href="/icons.svg#sound"/></svg>Sound Level<svg class="chev"><use href="/icons.svg#right"/></svg></button>
+          <div class="value"><strong id="sound-value">—</strong> RMS</div>
+          <div class="plot" id="sound-chart"></div>
+        </section>
+        <section class="card threshold">
+          <div class="heading"><svg><use href="/icons.svg#speaker"/></svg><label for="threshold">Sound sensitivity</label><span id="threshold-value"></span></div>
+          <div class="range"><svg><use href="/icons.svg#speaker"/></svg>
+            <input id="threshold" type="range" min="20" max="200" value="60">
+          </div>
+          <div class="sensitivity-scale sub"><span>Less sensitive</span><span>More sensitive</span></div>
+          <div class="sensitivity-options">
+            <button data-rms="30">Quiet</button><button data-rms="60">Balanced</button><button data-rms="120">Busy</button>
+            <button id="calibrate" title="Apply the board’s latest 10-second recommendation"></button>
+          </div>
+          <p id="range-info"><span>20 RMS</span><span>200 RMS</span></p>
+        </section>
+        <section class="card intelligence bed-brief">
+          <div class="orb"><img src="/orb.svg" alt=""></div>
+          <h2 class="heading"><span class="stars"></span>Intelligence</h2>
+          <a id="brief-board" href="#health" title="View system health"></a>
+          <h3 id="brief-title"></h3>
+          <p id="insight"></p>
+          <div class="brief-links">
+            <button id="brief-call"><small></small><strong></strong></button>
+            <a href="#care" id="brief-reminders"><small>Reminders</small><strong></strong></a>
+          </div>
+        </section>
+      </div>
+      <section class="card events" id="recent" hidden>
+        <div class="heading"><svg><use href="/icons.svg#call"/></svg><h2>Recent calls</h2><a href="#calls">View all ›</a></div>
+        <div id="recent-list"></div><div id="recent-pages"></div>
+      </section>
+      <section class="card events" id="events">
+        <div class="heading"><svg><use href="/icons.svg#clock"/></svg><h2 id="events-title">Recent Activity</h2>
+          <a href="#ledger">View all <svg><use href="/icons.svg#right"/></svg></a>
+        </div>
+        <div id="history"></div>
+      </section>
+      <section id="queue" hidden>
+        <div class="section-heading"><h2 id="queue-title">Simulated calls</h2><button class="pill" id="new-call"><svg><use href="/icons.svg#plus"/></svg>Simulate a call</button></div>
+        <div id="calls"></div>
+      </section>
+      <section id="facts" hidden>
+        <div class="ai-nav">
+          <div role="group" aria-label="Intelligence view" class="ai-modes">
+            <button data-view="ask">Ask</button><button data-view="handover">Shift handover</button><button data-view="patterns">Patterns</button>
+          </div>
+          <select id="ai-bed" aria-label="Board scope"><option value="">All boards</option></select>
+          <select id="ai-hours" aria-label="Time period"><option value="8">Last 8 hours</option><option value="12">Last 12 hours</option><option value="24">Last 24 hours</option><option value="72">Last 3 days</option><option value="168">Last 7 days</option></select>
+          <button id="ai-refresh" title="Refresh local evidence" aria-label="Refresh local evidence"><svg><use href="/icons.svg#reset"/></svg></button>
+        </div>
+        <section class="card intelligence ai-hero">
+          <div class="ai-intro">
+            <img src="/orb.svg" alt="">
+            <div><small id="ai-source"></small><h2></h2><div id="ai-hint"></div></div>
+          </div>
+          <form id="ai-ask">
+            <div class="ai-input">
+              <input aria-label="Ask Intelligence" maxlength="400" placeholder="Ask about calls, delays or follow-ups…" autocomplete="off">
+              <button type="submit" aria-label="Send question"><span></span><svg viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>
+            </div>
+            <div class="ai-prompts"></div>
+            <div class="ai-options">
+              <button type="button" id="ai-context">＋ Add context</button>
+              <label><input type="checkbox" id="ai-cloud"> Use OpenAI</label>
+              <button type="button" id="ai-clear" hidden>Clear chat</button>
+            </div>
+            <div id="ai-items" hidden></div>
+            <div id="ai-privacy" class="sub"></div>
+          </form>
+        </section>
+        <div id="ai-message" role="status"></div>
+        <section id="ai-chat" aria-label="Answers"></section>
+        <div id="ai-report">
+          <div id="ai-window" class="sub"></div>
+          <div id="ai-metrics"></div>
+          <div class="ai-columns">
+            <section class="card"><h2 id="ai-title"></h2><div id="ai-evidence"></div></section>
+            <div class="ai-side">
+              <section class="card"><h2>Call activity</h2><div id="ai-chart"></div><div id="ai-range" class="sub"></div></section>
+              <section class="card"><h2>Board coverage</h2><div id="ai-coverage"></div><a href="#health">System Health ›</a></section>
+            </div>
+          </div>
+          <details class="card ai-records"><summary>Call records</summary><div id="ai-records"></div></details>
+          <div class="sub">Calls are grouped by first server receipt. Open calls and pending reminders include earlier periods. Attendance uses device uptime. Connectivity and sound use up to 120 saved samples per board. Simulator data is excluded.</div>
+        </div>
+      </section>
+    </div>
+    <div class="dock" role="group" aria-label="Hardware simulator">
+      <button data-action="call" title="BTN0 · Simulate a call"><span><svg><use href="/icons.svg#call"/></svg></span>Call</button>
+      <button data-action="silence" title="Tap BTN1 · Silence active alert"><span><svg><use href="/icons.svg#silence"/></svg></span>Silence</button>
+      <button data-action="attend" title="Simulate a left-to-right attendance swipe"><span><svg><use href="/icons.svg#attend"/></svg></span>Attend</button>
+      <hr>
+      <button data-action="sound" title="Simulate a sound spike"><span><svg><use href="/icons.svg#sound"/></svg></span>Sound</button>
+      <button data-action="warm" title="Warm the thermistor"><span><svg><use href="/icons.svg#temp"/></svg></span>Warm</button>
+      <button data-action="reset" title="Reset simulated sensors and threshold"><span><svg><use href="/icons.svg#reset"/></svg></span>Reset</button>
+    </div>
+    <button id="restore" class="pill" hidden>Show simulator</button>
+  </main>
+  <dialog aria-labelledby="modal-title">
+    <div class="heading"><h2 id="modal-title"></h2><button class="icon" id="close-modal" aria-label="Close"><svg><use href="/icons.svg#x"/></svg></button></div>
+    <div id="modal-body"></div>
+  </dialog>
+  <button hidden id="developer" title="Developer Tools" aria-label="Developer Tools" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
+  </button>
+  <dialog id="inspector" aria-labelledby="ins-title">
+    <div class="ins-head">
+      <div><h2 id="ins-title">Developer Tools</h2><div class="sub" id="ins-device"></div></div>
+      <b id="ins-live" class="state-tag"></b>
+      <button aria-label="Expand inspector" class="icon" id="ins-size"><svg viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></button>
+      <button aria-label="Close inspector" class="icon" id="ins-close"><svg><use href="/icons.svg#x"/></svg></button>
+    </div>
+    <div class="ins-tabs" role="group" aria-label="Log type">
+      <button aria-pressed="true">Telemetry</button><button>Events</button><button>Network</button><button>Experiments</button>
+    </div>
+    <div id="ins-runs" hidden>
+      <form><input required maxlength="80" placeholder="Experiment name" aria-label="Experiment name"><button class="pill">Start experiment</button></form>
+      <select aria-label="Saved experiments"></select><button class="pill" id="ins-stop">Stop experiment</button>
+    </div>
+    <div id="ins-stats"></div>
+    <div class="ins-tools">
+      <input type="search" id="ins-find" aria-label="Search logs" placeholder="Search logs or IDs">
+      <button id="ins-pause">Pause</button><button id="ins-csv">↓ CSV</button><button id="ins-json">↓ JSON</button>
+    </div>
+    <div id="ins-note" class="sub" role="status"></div>
+    <div id="ins-scroll"><table><thead></thead><tbody></tbody></table></div>
+    <div class="ins-foot"><span></span><button aria-label="Previous log page">‹</button><b></b><button aria-label="Next log page">›</button></div>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>

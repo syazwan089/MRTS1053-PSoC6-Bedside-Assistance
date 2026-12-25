@@ -1,0 +1,11 @@
+{
+  "id": "v7-04",
+  "prompt": "A simulator submits the 1-character minimum. Given the request and the knowledge base, return the HTTP status and stored bed ID. Use null for the bed ID when no call is created.",
+  "request": {
+    "bedId": "7"
+  },
+  "expected": {
+    "httpStatus": 201,
+    "bedId": "7"
+  }
+}

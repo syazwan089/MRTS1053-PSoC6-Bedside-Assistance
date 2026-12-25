@@ -1,0 +1,11 @@
+{
+  "id": "v7-11",
+  "prompt": "The bed identifier contains a non-ASCII letter. Given the request and the knowledge base, return the HTTP status and stored bed ID. Use null for the bed ID when no call is created.",
+  "request": {
+    "bedId": "BÉD-07"
+  },
+  "expected": {
+    "httpStatus": 400,
+    "bedId": null
+  }
+}

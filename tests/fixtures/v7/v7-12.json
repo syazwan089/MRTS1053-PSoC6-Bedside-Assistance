@@ -1,0 +1,11 @@
+{
+  "id": "v7-12",
+  "prompt": "The bed identifier exceeds the maximum by one character. Given the request and the knowledge base, return the HTTP status and stored bed ID. Use null for the bed ID when no call is created.",
+  "request": {
+    "bedId": "WARD-A-12345678901234"
+  },
+  "expected": {
+    "httpStatus": 400,
+    "bedId": null
+  }
+}
