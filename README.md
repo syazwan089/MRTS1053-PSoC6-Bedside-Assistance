@@ -36,16 +36,38 @@ flowchart LR
 
 ## Quick Start (Run Without Hardware)
 
-You can run and evaluate the full backend, PostgreSQL ledger, and caregiver dashboard on any machine with **Docker**—no PSoC 6 kit or cloud API key is required.
+You can run and evaluate the full backend, PostgreSQL ledger, and caregiver dashboard on **macOS**, **Linux**, or **Windows** with **Docker**—no PSoC 6 kit or cloud API key is required.
 
-### 1. Generate a local `.env` and start the stack
+### Prerequisites
 
-From the repository root:
+- **macOS / Windows:** [Docker Desktop](https://www.docker.com/products/docker-desktop/) (includes Docker Compose v2; on Windows, enable the WSL 2 backend).
+- **Linux:** [Docker Engine](https://docs.docker.com/engine/install/) with the `docker compose` plugin (run with `sudo` or add your user to the `docker` group).
+
+### 1. Clone, generate a local `.env`, and start the stack
+
+```sh
+git clone https://github.com/syazwan089/MRTS1053-PSoC6-Bedside-Assistance.git
+cd MRTS1053-PSoC6-Bedside-Assistance
+```
+
+**macOS / Linux (`bash` or `zsh`):**
 
 ```sh
 if [ ! -f .env ]; then
     (umask 077; { printf 'POSTGRES_PASSWORD='; openssl rand -hex 24; } > .env)
 fi
+docker compose up -d --build --wait app
+```
+
+**Windows (`PowerShell`):**
+
+```powershell
+if (-not (Test-Path .env)) {
+    $bytes = New-Object byte[] 24
+    [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+    $pw = ($bytes | ForEach-Object { $_.ToString("x2") }) -join ""
+    Set-Content -Path .env -Value "POSTGRES_PASSWORD=$pw" -Encoding Ascii
+}
 docker compose up -d --build --wait app
 ```
 
@@ -65,12 +87,20 @@ Open **[http://localhost:5080](http://localhost:5080)** in your browser:
 - **Event Ledger & Separate Clocks:** Device uptime (`eventUptimeMs`) and server wall-clock (`UTC`) are stored and displayed separately—never mixed in a single subtraction.
 - **Evidence Inspector (`</>`):** Open any bed and click the floating `</>` button to inspect raw telemetry, events, network gaps, and export **CSV / JSON** evidence.
 
-### 3. Optional: Send a Synthetic Telemetry Sample via `curl`
+### 3. Optional: Send a Synthetic Telemetry Sample
+
+**macOS / Linux (`curl`):**
 
 ```sh
 curl -i http://localhost:5080/api/v1/telemetry \
   -H 'Content-Type: application/json' \
   --data '{"deviceId":"P6-01","bootId":"demo","deviceUptimeMs":5000,"temperatureC":24.2,"soundRms":26,"soundThresholdRms":40,"state":"NORMAL","ledMode":"OFF","wifiConnected":true,"activeCallId":null}'
+```
+
+**Windows (`PowerShell`):**
+
+```powershell
+Invoke-WebRequest -Uri http://localhost:5080/api/v1/telemetry -Method Post -ContentType 'application/json' -Body '{"deviceId":"P6-01","bootId":"demo","deviceUptimeMs":5000,"temperatureC":24.2,"soundRms":26,"soundThresholdRms":40,"state":"NORMAL","ledMode":"OFF","wifiConnected":true,"activeCallId":null}'
 ```
 
 The API returns `204 No Content`. After 15 seconds without a fresh sample, the dashboard marks the device **Stale** while preserving its last readings and active calls.
@@ -121,6 +151,15 @@ The firmware runs under **FreeRTOS** with strict task priority separation so net
 ```sh
 # macOS (replace en0 with your Wi-Fi interface if different)
 BEDSIDE_LAB_IP="$(ipconfig getifaddr en0)" docker compose -f compose.yaml -f compose.lab.yaml up -d --build --wait app
+
+# Linux
+BEDSIDE_LAB_IP="$(hostname -I | awk '{print $1}')" docker compose -f compose.yaml -f compose.lab.yaml up -d --build --wait app
+```
+
+```powershell
+# Windows (PowerShell — or set $env:BEDSIDE_LAB_IP = "<YOUR_LAN_IP>" manually)
+$env:BEDSIDE_LAB_IP = (Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.InterfaceAlias -notmatch 'Loopback|vEthernet' -and $_.IPAddress -notmatch '^169\.254\.' } | Select-Object -First 1 -ExpandProperty IPAddress)
+docker compose -f compose.yaml -f compose.lab.yaml up -d --build --wait app
 ```
 
 - For ModusToolbox build settings, KitProg3 flashing, USB provisioning (`firmware/tools/provision.py`), and wireless enrollment (`firmware/tools/enroll.py`), see **[firmware/README.md](firmware/README.md)**.
